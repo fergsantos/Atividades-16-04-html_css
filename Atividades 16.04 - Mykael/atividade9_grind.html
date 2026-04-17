@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício 9 – Layout CSS Grid</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f7f5;
+      --header-bg: #1a1a2e;
+      --sidebar-bg: #fff;
+      --main-bg: #fff;
+      --footer-bg: #1a1a2e;
+      --accent: #e63946;
+      --text: #1c1c2e;
+      --muted: #777;
+      --border: #e5e5e5;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    /* ═══════════════════════════════
+       GRID PRINCIPAL DA PÁGINA
+    ═══════════════════════════════ */
+    .page-grid {
+      display: grid;
+      grid-template-areas:
+        "header  header"
+        "nav     nav"
+        "sidebar main"
+        "footer  footer";
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: auto auto 1fr auto;
+      min-height: 100vh;
+      gap: 0;
+    }
+
+    /* ── CABEÇALHO ── */
+    header {
+      grid-area: header;
+      background: var(--header-bg);
+      color: #fff;
+      padding: 1.4rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    header .logo span { color: var(--accent); }
+
+    header .header-meta {
+      font-size: 0.82rem;
+      color: #888;
+    }
+
+    /* ── MENU DE NAVEGAÇÃO ── */
+    nav {
+      grid-area: nav;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      padding: 0 2.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: 0.85rem 1.4rem;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    /* ── SIDEBAR / MENU LATERAL ── */
+    aside {
+      grid-area: sidebar;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 2rem 0;
+    }
+
+    .sidebar-section { margin-bottom: 2rem; }
+
+    .sidebar-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .sidebar-item:hover {
+      background: #f5f5f5;
+      color: var(--accent);
+    }
+
+    .sidebar-item.active {
+      border-left-color: var(--accent);
+      color: var(--accent);
+      background: #fff5f5;
+      font-weight: 500;
+    }
+
+    .sidebar-item .icon { font-size: 1rem; opacity: 0.8; }
+
+    /* ── CONTEÚDO PRINCIPAL ── */
+    main {
+      grid-area: main;
+      padding: 2rem 2.5rem;
+      background: var(--bg);
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .breadcrumb span { color: var(--accent); }
+
+    .content-header {
+      margin-bottom: 2rem;
+    }
+
+    .content-header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .content-header p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Grade interna do conteúdo principal */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .stat-value { font-size: 2rem; font-weight: 600; color: var(--text); }
+    .stat-delta {
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+    }
+    .stat-delta.up { color: #16a34a; }
+    .stat-delta.down { color: var(--accent); }
+
+    /* Grade de conteúdo 2 colunas */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .widget {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .widget h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; color: var(--text); }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .item-icon {
+      width: 38px; height: 38px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .item-info strong { display: block; font-size: 0.88rem; color: var(--text); }
+    .item-info span { font-size: 0.78rem; color: var(--muted); }
+    .item-badge {
+      margin-left: auto;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+    .badge-green { background: #dcfce7; color: #16a34a; }
+    .badge-red { background: #fee2e2; color: var(--accent); }
+    .badge-blue { background: #dbeafe; color: #2563eb; }
+
+    /* Barra de progresso simples */
+    .progress-list { display: flex; flex-direction: column; gap: 1rem; }
+    .progress-item label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.4rem; }
+    .progress-item label span { color: var(--muted); }
+    .progress-bar { background: #f0f0f0; border-radius: 20px; height: 8px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 20px; background: var(--accent); transition: width 0.5s; }
+
+    /* ── RODAPÉ ── */
+    footer {
+      grid-area: footer;
+      background: var(--footer-bg);
+      color: #666;
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    footer a { color: #888; text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="page-grid">
+
+    <!-- CABEÇALHO -->
+    <header>
+      <div class="logo">Grid<span>App</span></div>
+      <div class="header-meta">Exercício 9 — CSS Grid Layout</div>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#">Projetos</a></li>
+        <li><a href="#">Equipe</a></li>
+        <li><a href="#">Relatórios</a></li>
+        <li><a href="#">Configurações</a></li>
+      </ul>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="sidebar-section">
+        <p class="sidebar-label">Principal</p>
+        <a class="sidebar-item active"><span class="icon">🏠</span> Início</a>
+        <a class="sidebar-item"><span class="icon">📊</span> Analytics</a>
+        <a class="sidebar-item"><span class="icon">📁</span> Projetos</a>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">Gestão</p>
+        <a class="sidebar-item"><span class="icon">👥</span> Equipe</a>
+        <a class="sidebar-item"><span class="icon">📅</span> Calendário</a>
+        <a class="sidebar-item"><span class="icon">✅</span> Tarefas</a>
+        <a class="sidebar-item"><span class="icon">💬</span> Mensagens</a>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">Conta</p>
+        <a class="sidebar-item"><span class="icon">⚙️</span> Configurações</a>
+        <a class="sidebar-item"><span class="icon">🚪</span> Sair</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <p class="breadcrumb">Início → <span>Dashboard</span></p>
+
+      <div class="content-header">
+        <h1>Painel Principal</h1>
+        <p>Resumo de desempenho — Abril de 2025</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="cards-grid">
+        <div class="stat-card">
+          <p class="stat-label">Projetos Ativos</p>
+          <div class="stat-value">24</div>
+          <p class="stat-delta up">↑ +3 este mês</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Tarefas Concluídas</p>
+          <div class="stat-value">187</div>
+          <p class="stat-delta up">↑ 92% da meta</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Tarefas em Atraso</p>
+          <div class="stat-value">5</div>
+          <p class="stat-delta down">↓ −2 vs. semana anterior</p>
+        </div>
+      </div>
+
+      <!-- Content grid -->
+      <div class="content-grid">
+        <!-- Lista de atividades -->
+        <div class="widget">
+          <h2>Atividades Recentes</h2>
+          <div class="list-item">
+            <div class="item-icon">📦</div>
+            <div class="item-info">
+              <strong>Deploy do módulo de pagamento</strong>
+              <span>Hoje às 14:30 · Carlos Mendes</span>
+            </div>
+            <span class="item-badge badge-green">Concluído</span>
+          </div>
+          <div class="list-item">
+            <div class="item-icon">🐛</div>
+            <div class="item-info">
+              <strong>Correção de bug no login</strong>
+              <span>Hoje às 11:15 · Ana Silva</span>
+            </div>
+            <span class="item-badge badge-blue">Em andamento</span>
+          </div>
+          <div class="list-item">
+            <div class="item-icon">📄</div>
+            <div class="item-info">
+              <strong>Documentação da API v2</strong>
+              <span>Ontem às 16:45 · Pedro Costa</span>
+            </div>
+            <span class="item-badge badge-red">Atrasado</span>
+          </div>
+          <div class="list-item">
+            <div class="item-icon">🎨</div>
+            <div class="item-info">
+              <strong>Redesign do dashboard</strong>
+              <span>Ontem às 09:00 · Maria Oliveira</span>
+            </div>
+            <span class="item-badge badge-green">Concluído</span>
+          </div>
+        </div>
+
+        <!-- Progresso de projetos -->
+        <div class="widget">
+          <h2>Progresso dos Projetos</h2>
+          <div class="progress-list">
+            <div class="progress-item">
+              <label>App Mobile <span>78%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+            </div>
+            <div class="progress-item">
+              <label>Portal Web <span>55%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:55%; background:#2563eb"></div></div>
+            </div>
+            <div class="progress-item">
+              <label>API REST <span>91%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:91%; background:#16a34a"></div></div>
+            </div>
+            <div class="progress-item">
+              <label>Design System <span>33%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:33%; background:#d97706"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+      <span>© 2025 GridApp — Exercício 9</span>
+      <div style="display:flex; gap:1.5rem">
+        <a href="#">Privacidade</a>
+        <a href="#">Suporte</a>
+        <a href="#">Documentação</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

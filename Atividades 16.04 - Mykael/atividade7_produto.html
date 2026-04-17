@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício 7 – Página de Produto</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0c0f;
+      --surface: #16161c;
+      --accent: #ff6b35;
+      --accent2: #ffcc02;
+      --text: #f4f4f5;
+      --muted: #888;
+      --border: #2a2a35;
+    }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1000px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    /* ── Lado esquerdo: imagem ── */
+    .product-image {
+      position: relative;
+      background: #1e1e28;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      min-height: 500px;
+    }
+
+    .product-image img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 12px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-image:hover img { transform: scale(1.04); }
+
+    .badge {
+      position: absolute;
+      top: 1.5rem; left: 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .thumbnails {
+      position: absolute;
+      bottom: 1.5rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .thumbnails div {
+      width: 50px; height: 50px;
+      border-radius: 8px;
+      background: #2a2a35;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .thumbnails div:first-child { border-color: var(--accent); }
+    .thumbnails div:hover { border-color: var(--accent); }
+
+    .thumbnails img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      max-width: unset;
+      border-radius: 0;
+    }
+
+    /* ── Lado direito: info ── */
+    .product-info {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .category {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+    }
+
+    .product-info h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .stars { color: var(--accent2); font-size: 1rem; margin-bottom: 0.4rem; }
+    .reviews { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.4rem; }
+
+    .description {
+      font-size: 0.93rem;
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .features li {
+      font-size: 0.88rem;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .pricing {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .price {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-old {
+      font-size: 1.1rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .discount {
+      background: rgba(255,107,53,0.15);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-buy {
+      flex: 1;
+      padding: 1rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,107,53,0.35);
+    }
+
+    .btn-wishlist {
+      padding: 1rem 1.2rem;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.3rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-wishlist:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 700px) {
+      .product-card { grid-template-columns: 1fr; }
+      .product-image { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-card">
+
+    <div class="product-image">
+      <span class="badge">🔥 Mais Vendido</span>
+      <img src="https://picsum.photos/seed/headphone/500/500" alt="Fone de Ouvido Premium" />
+      <div class="thumbnails">
+        <div><img src="https://picsum.photos/seed/headphone/100/100" alt="" /></div>
+        <div><img src="https://picsum.photos/seed/hp2/100/100" alt="" /></div>
+        <div><img src="https://picsum.photos/seed/hp3/100/100" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <p class="category">Eletrônicos · Áudio</p>
+      <h1>SoundMax Pro X1</h1>
+      <div class="stars">★★★★★</div>
+      <p class="reviews">4.9 / 5 — 1.248 avaliações</p>
+
+      <p class="description">
+        Experimente som de estúdio onde quer que você vá. O SoundMax Pro X1 combina cancelamento
+        ativo de ruído de última geração com drivers de 40 mm para uma experiência auditiva imersiva.
+      </p>
+
+      <ul class="features">
+        <li>Cancelamento ativo de ruído (ANC)</li>
+        <li>Até 40h de bateria com ANC ativo</li>
+        <li>Bluetooth 5.3 com multiconexão</li>
+        <li>Microfone com IA para chamadas nítidas</li>
+      </ul>
+
+      <div class="pricing">
+        <span class="price">R$ 749,90</span>
+        <span class="price-old">R$ 1.099,00</span>
+        <span class="discount">−32%</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-buy">🛒 Comprar Agora</button>
+        <button class="btn-wishlist">♡</button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

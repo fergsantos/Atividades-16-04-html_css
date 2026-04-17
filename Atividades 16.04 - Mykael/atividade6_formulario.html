@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício 6 – Formulário de Contato</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f2ee;
+      --card: #ffffff;
+      --accent: #2d6a4f;
+      --accent-light: #52b788;
+      --text: #1a1a2e;
+      --muted: #777;
+      --border: #d8d3cc;
+      --error: #c0392b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      max-width: 900px;
+      width: 100%;
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .sidebar {
+      background: var(--accent);
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .sidebar h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    .contact-info { margin-top: 2.5rem; }
+
+    .contact-info div {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      opacity: 0.9;
+    }
+
+    .contact-info span.icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .form-area { padding: 3rem; }
+
+    .form-area h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-area .subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.2rem;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fafaf8;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent-light);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(82,183,136,0.18);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #bbb;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, transform 0.15s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover { background: var(--accent-light); transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    @media (max-width: 700px) {
+      .wrapper { grid-template-columns: 1fr; }
+      .sidebar { padding: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-area { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <div class="sidebar">
+      <div>
+        <h2>Entre em Contato</h2>
+        <p>Preencha o formulário ao lado e retornaremos o mais breve possível.</p>
+      </div>
+      <div class="contact-info">
+        <div><span class="icon">📍</span> Vitória, ES – Brasil</div>
+        <div><span class="icon">📞</span> (27) 99999-0000</div>
+        <div><span class="icon">✉️</span> contato@exemplo.com.br</div>
+        <div><span class="icon">🕐</span> Seg–Sex, 08h às 18h</div>
+      </div>
+    </div>
+
+    <div class="form-area">
+      <h3>Envie uma Mensagem</h3>
+      <p class="subtitle">Todos os campos marcados com * são obrigatórios.</p>
+
+      <form>
+        <div class="form-row">
+          <div class="field">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" placeholder="Seu nome completo" required />
+          </div>
+          <div class="field">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" placeholder="seu@email.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" />
+          </div>
+          <div class="field">
+            <label for="assunto">Assunto *</label>
+            <select id="assunto" required>
+              <option value="" disabled selected>Selecione um assunto</option>
+              <option>Informações Gerais</option>
+              <option>Suporte Técnico</option>
+              <option>Orçamento</option>
+              <option>Parceria</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mensagem">Mensagem *</label>
+          <textarea id="mensagem" placeholder="Escreva sua mensagem aqui..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar Mensagem →</button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atividade 4 - Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --text: #2a2420;
+      --muted: #7a7068;
+      --accent: #c0392b;
+      --accent-light: #f9ece9;
+      --border: #e4ddd5;
+      --tag-bg: #ede8e2;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.8rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--text);
+      color: #fff;
+      text-align: center;
+      padding: 3.5rem 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      color: #b8afa6;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── POSTS ── */
+    .posts { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      transition: box-shadow 0.25s;
+    }
+
+    .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+
+    .card-img {
+      aspect-ratio: 4/3;
+      width: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--tag-bg);
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
+    }
+
+    .tag.accent {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .card-summary {
+      font-size: 0.95rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 2px;
+      width: fit-content;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: var(--accent); color: #fff; }
+
+    /* ── SIDEBAR ── */
+    aside { display: flex; flex-direction: column; gap: 2rem; }
+
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .widget-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    /* Categories */
+    .cat-list { padding: 0.6rem 0; }
+
+    .cat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .cat-item:hover {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cat-count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--tag-bg);
+      padding: 0.1rem 0.5rem;
+      border-radius: 10px;
+    }
+
+    /* Recent Posts */
+    .recent-list { padding: 0.4rem 0; }
+
+    .recent-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 0.8rem;
+      padding: 0.8rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .recent-item:last-child { border-bottom: none; }
+    .recent-item:hover { background: var(--bg); }
+
+    .recent-thumb {
+      width: 60px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .recent-info { display: flex; flex-direction: column; justify-content: center; }
+
+    .recent-title {
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .recent-date { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: #b8afa6;
+      text-align: center;
+      padding: 1.8rem;
+      font-size: 0.85rem;
+    }
+
+    footer strong { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 750px) {
+      .wrapper { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 1fr; }
+      .card-img { width: 100%; aspect-ratio: 16/9; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">DÍARIO<span>.</span>X</a>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Blog</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>IDEIAS QUE INSPIRAM, HISTÓRIAS QUE CONECTAMIdeias que inspiram, histórias que conectam</h1>
+  <p>TECNOLOGIA, DESIGN E CULTURA — UMA PUBLICAÇÃO SEMANAL</p>
+</section>
+
+<!-- MAIN -->
+<div class="wrapper">
+
+  <!-- POSTS -->
+  <main class="posts">
+
+    <!-- Post 1 -->
+    <article class="card">
+      <img class="card-img"
+           src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=520&q=80"
+           alt="Notebook com código aberto"/>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag accent">Tecnologia</span>
+          <span class="date">16 abr. 2026</span>
+        </div>
+        <h2 class="card-title">Como a IA está transformando o fluxo de trabalho dos desenvolvedores</h2>
+        <p class="card-summary">
+          Ferramentas de inteligência artificial generativa deixaram de ser curiosidade e passaram a ocupar espaço central nas rotinas de programação. Exploramos de que forma essa mudança afeta produtividade, criatividade e o papel humano no desenvolvimento de software.
+        </p>
+        <button class="btn">Ler artigo &rarr;</button>
+      </div>
+    </article>
+
+    <!-- Post 2 -->
+    <article class="card">
+      <img class="card-img"
+           src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=520&q=80"
+           alt="Mesa de design com esboços"/>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag">Design</span>
+          <span class="date">5 abr. 2026</span>
+        </div>
+        <h2 class="card-title">Minimalismo funcional: menos elementos, mais intenção</h2>
+        <p class="card-summary">
+          O design minimalista vai além de remover o supérfluo — trata-se de cada escolha comunicar algo com precisão. Conversamos com três designers sobre como criar interfaces que respeitam o tempo e a atenção do usuário sem abrir mão da personalidade.
+        </p>
+        <button class="btn">Ler artigo &rarr;</button>
+      </div>
+    </article>
+
+    <!-- Post 3 -->
+    <article class="card">
+      <img class="card-img"
+           src="https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=520&q=80"
+           alt="Pessoa escrevendo em um caderno"/>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag">Cultura</span>
+          <span class="date">28 mar. 2026</span>
+        </div>
+        <h2 class="card-title">Por que escrever à mão ainda importa na era digital</h2>
+        <p class="card-summary">
+          Pesquisas em neurociência reforçam o que muitos intuíam: o ato de escrever à mão ativa regiões do cérebro ligadas à memória e ao aprendizado de forma que o teclado não consegue replicar. Entenda por que cadernos e canetas resistem ao tempo.
+        </p>
+        <button class="btn">Ler artigo &rarr;</button>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside>
+
+    <!-- Categorias -->
+    <div class="widget">
+      <h3 class="widget-title">Categorias</h3>
+      <ul class="cat-list" style="list-style:none">
+        <li class="cat-item">Tecnologia <span class="cat-count">1</span></li>
+        <li class="cat-item">Design <span class="cat-count">1</span></li>
+        <li class="cat-item">Cultura <span class="cat-count">1</span></li>
+        <li class="cat-item">Produtividade <span class="cat-count">0</span></li>
+        <li class="cat-item">Ciência <span class="cat-count">0</span></li>
+      </ul>
+    </div>
+
+    <!-- Posts Recentes -->
+    <div class="widget">
+      <h3 class="widget-title">POSTS RECENTES</h3>
+      <div class="recent-list">
+
+        <div class="recent-item">
+          <img class="recent-thumb"
+               src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=120&q=70"
+               alt=""/>
+          <div class="recent-info">
+            <span class="recent-title">Como a IA transforma desenvolvedores</span>
+            <span class="recent-date">16 abr. 2026</span>
+          </div>
+        </div>
+
+        <div class="recent-item">
+          <img class="recent-thumb"
+               src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=120&q=70"
+               alt=""/>
+          <div class="recent-info">
+            <span class="recent-title">Minimalismo funcional no design</span>
+            <span class="recent-date">16 abr. 2026</span>
+          </div>
+        </div>
+
+        <div class="recent-item">
+          <img class="recent-thumb"
+               src="https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=120&q=70"
+               alt=""/>
+          <div class="recent-info">
+            <span class="recent-title">Por que escrever à mão ainda importa?</span>
+            <span class="recent-date">16 abr. 2026</span>
+          </div>
+        </div>
+
+        <div class="recent-item">
+          <img class="recent-thumb"
+               src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=120&q=70"
+               alt=""/>
+          <div class="recent-info">
+            <span class="recent-title">O futuro da computação quântica</span>
+            <span class="recent-date">16 abr. 2026</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <strong>DIÁRIO X</strong> — Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); }
+
+nav {
+  background: #1a1a2e;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { color: #fff; font-size: 20px; font-weight: 500; letter-spacing: 1px; }
+.logo span { color: #7F77DD; }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  padding: 0 18px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+  border-bottom: 3px solid transparent;
+}
+.nav-links a:hover { color: #fff; background: rgba(127,119,221,0.15); border-bottom: 3px solid #7F77DD; }
+
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  color: #fff;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+}
+.hero h1 { font-size: 36px; font-weight: 500; margin-bottom: 1rem; }
+.hero h1 span { color: #AFA9EC; }
+.hero p { font-size: 16px; color: #aaa; max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+.btn {
+  background: #7F77DD;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover { background: #534AB7; }
+
+section { padding: 3rem 2rem; }
+section h2 { font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; }
+.subtitle { color: var(--color-text-secondary); font-size: 14px; margin-bottom: 2rem; }
+
+.sobre { background: var(--color-background-primary); max-width: 680px; margin: 0 auto; }
+.sobre p { line-height: 1.7; color: var(--color-text-secondary); font-size: 15px; }
+.sobre .stats { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat strong { display: block; font-size: 28px; font-weight: 500; color: #7F77DD; }
+.stat span { font-size: 13px; color: var(--color-text-secondary); }
+
+.servicos-bg { background: var(--color-background-secondary); }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+}
+.card-icon { font-size: 24px; margin-bottom: 10px; }
+.card h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+footer {
+  background: #1a1a2e;
+  color: #aaa;
+  padding: 2rem;
+  text-align: center;
+}
+footer .footer-grid {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+footer h4 { color: #fff; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+footer p, footer a { font-size: 13px; color: #888; text-decoration: none; display: block; margin-bottom: 4px; line-height: 1.6; }
+footer a:hover { color: #AFA9EC; }
+.footer-bottom { border-top: 0.5px solid #333; padding-top: 1rem; font-size: 12px; color: #555; }
+</style>
+
+<nav>
+  <div class="logo">ATIVIDADE2<span> X</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Início</a></li>
+    <li><a href="#">Sobre</a></li>
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>A MELHOR SOLUÇÃO PARA <span>SEU NEGÓCIO</span></h1>
+  <p>O programa X conecta empresas ao futuro com tecnologia, estratégia e resultados reais.</p>
+  <button class="btn">Fale conosco!</button>
+</div>
+
+<section>
+  <div class="sobre">
+    <h2>Sobre o programa X</h2>
+    <p class="subtitle">Quem somos?</p>
+    <p>Somos uma empresa de tecnologia fundada em 2026, focada em transformar ideias em produtos digitais. Atendemos desde startups a grandes corporações, sempre com agilidade e foco em resultados.</p>
+    <div class="stats">
+      <div class="stat"><strong>0</strong><span>Clientes atendidos</span></div>
+      <div class="stat"><strong>1</strong><span>Dia de mercado</span></div>
+      <div class="stat"><strong>5.0 ★</strong><span>Nota</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos-bg">
+  <div style="max-width:800px;margin:0 auto">
+    <h2>NOSSOS SERVIÇOS</h2>
+    <p class="subtitle">O que ofereçemos:</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Desenvolvimento web</h3>
+        <p>Sites e sistemas sob medida, com foco em performance e usabilidade.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Apps mobile</h3>
+        <p>Aplicativos iOS e Android criados com as melhores práticas do mercado.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">☁️</div>
+        <h3>Cloud & infraestrutura</h3>
+        <p>Migração e gerenciamento de ambientes em nuvem com segurança.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Análise de dados</h3>
+        <p>Dashboards e relatórios para decisões mais inteligentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>X Projeto</h4>
+      <p>Conectando você ao futuro digital.</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <p>fernandoassis014@gmail.com</p>
+      <p>(27) 99650-6619</p>
+    </div>
+    <div>
+      <h4>Endereço</h4>
+      <p>Av. Forte São João, 000</p>
+      <p>Vitória – ES, 10810-010</p>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <a href="#">Política de privacidade</a>
+      <a href="#">Termos de uso</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Nexus Tecnologia. Todos os direitos reservados.</div>
+</footer>
